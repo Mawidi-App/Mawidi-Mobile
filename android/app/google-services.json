@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "159560925635",
+    "project_id": "mawidi-b60de",
+    "storage_bucket": "mawidi-b60de.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:159560925635:android:eb4e04672b5e0a21513d76",
+        "android_client_info": {
+          "package_name": "com.example.mawidi_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyADpkthjKxigYm_gSIkyrubVHzC69TcY-M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
