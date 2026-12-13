@@ -10,6 +10,7 @@ import '../../widgets/app_logo.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_text_field.dart';
 
+import 'forgot_password_screen.dart';
 import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -127,8 +128,7 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Form(
               key: _formKey,
               child: Column(
-                crossAxisAlignment:
-                CrossAxisAlignment.stretch,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   // App Logo
                   const AppLogo(),
@@ -162,8 +162,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     controller: _emailController,
                     label: 'Email',
                     icon: Icons.email_outlined,
-                    keyboardType:
-                    TextInputType.emailAddress,
+                    keyboardType: TextInputType.emailAddress,
                     validator: Validators.email,
                   ),
 
@@ -190,7 +189,33 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
 
-                  const SizedBox(height: 24),
+                  // Forgot Password
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: _isLoading
+                          ? null
+                          : () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => ForgotPasswordScreen(
+                              authService: _authService,
+                            ),
+                          ),
+                        );
+                      },
+                      child: const Text(
+                        'Forgot Password?',
+                        style: TextStyle(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 16),
 
                   // Sign In Button
                   CustomButton(
@@ -204,8 +229,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   // Registration Link
                   Wrap(
                     alignment: WrapAlignment.center,
-                    crossAxisAlignment:
-                    WrapCrossAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       const Text(
                         "Don't have an account?",
@@ -220,11 +244,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) =>
-                                  RegisterScreen(
-                                    authService:
-                                    _authService,
-                                  ),
+                              builder: (_) => RegisterScreen(
+                                authService: _authService,
+                              ),
                             ),
                           );
                         },

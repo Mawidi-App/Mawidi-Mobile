@@ -175,6 +175,12 @@ class AuthService {
 
     return user;
   }
+  // Send Password Reset Email
+  Future<void> sendPasswordResetEmail(String email) async {
+    await _auth.sendPasswordResetEmail(
+      email: email.trim(),
+    );
+  }
 
   // Logout
   Future<void> logout() async {
