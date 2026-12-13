@@ -1,5 +1,4 @@
 
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
@@ -21,6 +20,10 @@ void main() {
         firestore: firestore,
       );
     });
+
+    // ==========================================
+    // US01 - Patient Registration
+    // ==========================================
 
     test('Should register patient successfully', () async {
       // Arrange
@@ -116,6 +119,270 @@ void main() {
 
       // Assert
       expect(auth.currentUser, isNull);
+    });
+
+    // ==========================================
+    // US02 - Secure Patient Login
+    // ==========================================
+
+    test('Should login patient successfully', () async {
+      // Arrange
+      await service.register(
+        'Test Patient',
+        'patient@example.com',
+        '0591234567',
+        'Test123456',
+      );
+
+      await service.logout();
+
+      // Act
+      final user = await service.login(
+        'patient@example.com',
+        'Test123456',
+      );
+
+      // Assert
+      expect(user.email, 'patient@example.com');
+      expect(user.role, 'patient');
+      expect(user.isActive, true);
+      expect(auth.currentUser, isNotNull);
+    });
+
+    test('Should reject inactive patient', () async {
+      // Arrange
+      final user = await service.register(
+        'Test Patient',
+        'patient@example.com',
+        '0591234567',
+        'Test123456',
+      );
+
+      await firestore
+          .collection('users')
+          .doc(user.uid)
+          .update({
+        'isActive': false,
+      });
+
+      await service.logout();
+
+      // Act & Assert
+      await expectLater(
+        service.login(
+          'patient@example.com',
+          'Test123456',
+        ),
+        throwsA(
+          predicate(
+                (e) => e.toString().contains(
+              'Account is inactive',
+            ),
+          ),
+        ),
+      );
+
+      expect(auth.currentUser, isNull);
+    });
+
+    test('Should reject clinic admin login', () async {
+      // Arrange
+      final user = await service.register(
+        'Test User',
+        'clinic@example.com',
+        '0591234567',
+        'Test123456',
+      );
+
+      await firestore
+          .collection('users')
+          .doc(user.uid)
+          .update({
+        'role': 'clinic_admin',
+      });
+
+      await service.logout();
+
+      // Act & Assert
+      await expectLater(
+        service.login(
+          'clinic@example.com',
+          'Test123456',
+        ),
+        throwsA(
+          predicate(
+                (e) => e.toString().contains('Access denied'),
+          ),
+        ),
+      );
+
+      expect(auth.currentUser, isNull);
+    });
+
+    test('Should reject login when user data is missing',
+            () async {
+          // Arrange
+          final user = await service.register(
+            'Test Patient',
+            'patient@example.com',
+            '0591234567',
+            'Test123456',
+          );
+
+          await firestore
+              .collection('users')
+              .doc(user.uid)
+              .delete();
+
+          await service.logout();
+
+          // Act & Assert
+          await expectLater(
+            service.login(
+              'patient@example.com',
+              'Test123456',
+            ),
+            throwsA(
+              predicate(
+                    (e) => e.toString().contains(
+                  'User data not found',
+                ),
+              ),
+            ),
+          );
+
+          expect(auth.currentUser, isNull);
+        });
+
+    test('Should restore active patient session', () async {
+      // Arrange
+      final registeredUser = await service.register(
+        'Test Patient',
+        'patient@example.com',
+        '0591234567',
+        'Test123456',
+      );
+
+      // Act
+      final user = await service.getCurrentUser();
+
+      // Assert
+      expect(user, isNotNull);
+      expect(user!.uid, registeredUser.uid);
+      expect(user.canAccessMobile, true);
+    });
+
+    test('Should return null when no user is signed in',
+            () async {
+          // Act
+          final user = await service.getCurrentUser();
+
+          // Assert
+          expect(user, isNull);
+        });
+
+    test('Should reject platform admin login', () async {
+      // Arrange
+      final user = await service.register(
+        'Test Admin',
+        'admin@example.com',
+        '0591234567',
+        'Test123456',
+      );
+
+      await firestore
+          .collection('users')
+          .doc(user.uid)
+          .update({
+        'role': 'platform_admin',
+      });
+
+      await service.logout();
+
+      // Act & Assert
+      await expectLater(
+        service.login(
+          'admin@example.com',
+          'Test123456',
+        ),
+        throwsA(
+          predicate(
+                (e) => e.toString().contains('Access denied'),
+          ),
+        ),
+      );
+
+      expect(auth.currentUser, isNull);
+    });
+
+    test('Should not restore inactive patient session',
+            () async {
+          // Arrange
+          final user = await service.register(
+            'Test Patient',
+            'patient@example.com',
+            '0591234567',
+            'Test123456',
+          );
+
+          await firestore
+              .collection('users')
+              .doc(user.uid)
+              .update({
+            'isActive': false,
+          });
+
+          // Act
+          final currentUser = await service.getCurrentUser();
+
+          // Assert
+          expect(currentUser, isNull);
+        });
+
+    test('Should not restore clinic admin session',
+            () async {
+          // Arrange
+          final user = await service.register(
+            'Test User',
+            'clinic@example.com',
+            '0591234567',
+            'Test123456',
+          );
+
+          await firestore
+              .collection('users')
+              .doc(user.uid)
+              .update({
+            'role': 'clinic_admin',
+          });
+
+          // Act
+          final currentUser = await service.getCurrentUser();
+
+          // Assert
+          expect(currentUser, isNull);
+        });
+
+    test('Should trim email during login', () async {
+      // Arrange
+      await service.register(
+        'Test Patient',
+        'patient@example.com',
+        '0591234567',
+        'Test123456',
+      );
+
+      await service.logout();
+
+      // Act
+      final user = await service.login(
+        '  patient@example.com  ',
+        'Test123456',
+      );
+
+      // Assert
+      expect(user.email, 'patient@example.com');
+      expect(user.canAccessMobile, true);
     });
   });
 }

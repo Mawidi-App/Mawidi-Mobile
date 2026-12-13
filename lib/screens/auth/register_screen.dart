@@ -1,24 +1,24 @@
-
 import 'package:flutter/material.dart';
+
 import '../../services/auth_service.dart';
 import '../../utils/app_colors.dart';
+import '../../utils/validators.dart';
+import '../../widgets/app_logo.dart';
+import '../../widgets/custom_button.dart';
+import '../../widgets/custom_text_field.dart';
+import 'login_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   final AuthService? authService;
 
-  const RegisterScreen({
-    super.key,
-    this.authService,
-  });
+  const RegisterScreen({super.key, this.authService});
 
   @override
-  State<RegisterScreen> createState() =>
-      _RegisterScreenState();
+  State<RegisterScreen> createState() => _RegisterScreenState();
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
-
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
@@ -26,7 +26,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _confirmPasswordController = TextEditingController();
 
   late final AuthService _authService;
-
   bool _isLoading = false;
   bool _hidePassword = true;
   bool _hideConfirmPassword = true;
@@ -38,11 +37,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Future<void> _register() async {
-    if (_isLoading ||
-        !_formKey.currentState!.validate()) {
-      return;
-    }
-
+    if (_isLoading || !_formKey.currentState!.validate()) return;
     setState(() => _isLoading = true);
 
     try {
@@ -52,11 +47,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
         _phoneController.text,
         _passwordController.text,
       );
-
       if (!mounted) return;
 
       _formKey.currentState!.reset();
-
       _nameController.clear();
       _emailController.clear();
       _phoneController.clear();
@@ -69,21 +62,33 @@ class _RegisterScreenState extends State<RegisterScreen> {
           backgroundColor: AppColors.success,
         ),
       );
+
+      Navigator.of(context).popUntil(
+            (route) => route.isFirst,
+      );
     } catch (e) {
       if (!mounted) return;
-
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text(
-            'Registration failed. Please try again.',
-          ),
+          content: Text('Registration failed. Please try again.'),
           backgroundColor: AppColors.error,
         ),
       );
     } finally {
-      if (mounted) {
-        setState(() => _isLoading = false);
-      }
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  void _openLogin() {
+    if (Navigator.canPop(context)) {
+      Navigator.pop(context);
+    } else {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => LoginScreen(authService: _authService),
+        ),
+      );
     }
   }
 
@@ -97,50 +102,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
-  InputDecoration _decoration(
-      String label,
-      IconData icon, {
-        Widget? suffixIcon,
-      }) {
-    return InputDecoration(
-      labelText: label,
-      prefixIcon: Icon(icon),
-      suffixIcon: suffixIcon,
-      filled: true,
-      fillColor: AppColors.surface,
-
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: AppColors.border,
-          width: 1,
-        ),
-      ),
-
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: AppColors.primary,
-          width: 1.5,
-        ),
-      ),
-
-      errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: AppColors.error,
-        ),
-      ),
-
-      focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: AppColors.error,
-          width: 1.5,
-        ),
-      ),
-    );
-  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -152,18 +113,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
             child: Form(
               key: _formKey,
               child: Column(
-                crossAxisAlignment:
-                CrossAxisAlignment.stretch,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Image.asset(
-                    'assets/images/logo.png',
-                    height: 110,
-                    width: 180,
-                    fit: BoxFit.contain,
-                  ),
-
+                  const AppLogo(),
                   const SizedBox(height: 16),
-
                   const Text(
                     'Mawidi',
                     textAlign: TextAlign.center,
@@ -173,9 +126,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       color: AppColors.primary,
                     ),
                   ),
-
                   const SizedBox(height: 8),
-
                   const Text(
                     'Create your account',
                     textAlign: TextAlign.center,
@@ -185,182 +136,96 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       color: AppColors.textPrimary,
                     ),
                   ),
-
                   const SizedBox(height: 8),
-
                   const Text(
                     'Book your medical appointments easily',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: AppColors.textSecondary,
-                    ),
+                    style: TextStyle(color: AppColors.textSecondary),
                   ),
-
                   const SizedBox(height: 32),
-
-                  // Full Name
-                  TextFormField(
+                  CustomTextField(
                     controller: _nameController,
-                    decoration: _decoration(
-                      'Full Name',
-                      Icons.person_outline,
-                    ),
-                    validator: (value) {
-                      if (value == null ||
-                          value.trim().isEmpty) {
-                        return 'Please enter your name';
-                      }
-                      return null;
-                    },
+                    label: 'Full Name',
+                    icon: Icons.person_outline,
+                    validator: Validators.name,
                   ),
-
                   const SizedBox(height: 16),
-
-                  // Email
-                  TextFormField(
+                  CustomTextField(
                     controller: _emailController,
-                    keyboardType:
-                    TextInputType.emailAddress,
-                    decoration: _decoration(
-                      'Email',
-                      Icons.email_outlined,
-                    ),
-                    validator: (value) {
-                      if (value == null ||
-                          value.trim().isEmpty) {
-                        return 'Please enter your email';
-                      }
-
-                      if (!RegExp(
-                        r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
-                      ).hasMatch(value.trim())) {
-                        return 'Enter a valid email';
-                      }
-
-                      return null;
-                    },
+                    label: 'Email',
+                    icon: Icons.email_outlined,
+                    keyboardType: TextInputType.emailAddress,
+                    validator: Validators.email,
                   ),
-
                   const SizedBox(height: 16),
-
-                  // Phone
-                  TextFormField(
+                  CustomTextField(
                     controller: _phoneController,
+                    label: 'Phone Number',
+                    icon: Icons.phone_outlined,
                     keyboardType: TextInputType.phone,
-                    decoration: _decoration(
-                      'Phone Number',
-                      Icons.phone_outlined,
-                    ),
-                    validator: (value) {
-                      if (value == null ||
-                          value.trim().isEmpty) {
-                        return 'Please enter your phone number';
-                      }
-
-                      if (!RegExp(
-                        r'^\+?[0-9]{8,15}$',
-                      ).hasMatch(value.trim())) {
-                        return 'Enter a valid phone number';
-                      }
-
-                      return null;
-                    },
+                    validator: Validators.phone,
                   ),
-
                   const SizedBox(height: 16),
-
-                  // Password
-                  TextFormField(
+                  CustomTextField(
                     controller: _passwordController,
+                    label: 'Password',
+                    icon: Icons.lock_outline,
                     obscureText: _hidePassword,
-                    decoration: _decoration(
-                      'Password',
-                      Icons.lock_outline,
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          _hidePassword
-                              ? Icons.visibility_off
-                              : Icons.visibility,
-                        ),
-                        onPressed: () {
-                          setState(() {
-                            _hidePassword = !_hidePassword;
-                          });
-                        },
+                    validator: Validators.registerPassword,
+                    suffixIcon: IconButton(
+                      icon: Icon(_hidePassword
+                          ? Icons.visibility_off
+                          : Icons.visibility),
+                      onPressed: () => setState(
+                            () => _hidePassword = !_hidePassword,
                       ),
                     ),
-                    validator: (value) {
-                      if (value == null ||
-                          value.isEmpty) {
-                        return 'Please enter your password';
-                      }
-
-                      if (value.length < 8) {
-                        return 'Password must be at least 8 characters';
-                      }
-
-                      return null;
-                    },
                   ),
-
                   const SizedBox(height: 16),
-
-                  // Confirm Password
-                  TextFormField(
+                  CustomTextField(
                     controller: _confirmPasswordController,
+                    label: 'Confirm Password',
+                    icon: Icons.lock_outline,
                     obscureText: _hideConfirmPassword,
-                    decoration: _decoration(
-                      'Confirm Password',
-                      Icons.lock_outline,
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          _hideConfirmPassword
-                              ? Icons.visibility_off
-                              : Icons.visibility,
-                        ),
-                        onPressed: () {
-                          setState(() {
-                            _hideConfirmPassword =
-                            !_hideConfirmPassword;
-                          });
-                        },
+                    validator: (value) => Validators.confirmPassword(
+                      value,
+                      _passwordController.text,
+                    ),
+                    suffixIcon: IconButton(
+                      icon: Icon(_hideConfirmPassword
+                          ? Icons.visibility_off
+                          : Icons.visibility),
+                      onPressed: () => setState(
+                            () => _hideConfirmPassword = !_hideConfirmPassword,
                       ),
                     ),
-                    validator: (value) {
-                      if (value !=
-                          _passwordController.text) {
-                        return 'Passwords do not match';
-                      }
-
-                      return null;
-                    },
                   ),
-
                   const SizedBox(height: 24),
-
-                  // Register Button
-                  SizedBox(
-                    height: 52,
-                    child: ElevatedButton(
-                      onPressed:
-                      _isLoading ? null : _register,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius:
-                          BorderRadius.circular(12),
+                  CustomButton(
+                    text: 'Create Account',
+                    onPressed: _register,
+                    isLoading: _isLoading,
+                  ),
+                  const SizedBox(height: 20),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      const Text(
+                        'Already have an account?',
+                        style: TextStyle(color: AppColors.textSecondary),
+                      ),
+                      TextButton(
+                        onPressed: _isLoading ? null : _openLogin,
+                        child: const Text(
+                          'Sign In',
+                          style: TextStyle(
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
-                      child: _isLoading
-                          ? const CircularProgressIndicator(
-                        color: Colors.white,
-                      )
-                          : const Text(
-                        'Create Account',
-                        style: TextStyle(fontSize: 16),
-                      ),
-                    ),
+                    ],
                   ),
                 ],
               ),
@@ -371,4 +236,3 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 }
-
