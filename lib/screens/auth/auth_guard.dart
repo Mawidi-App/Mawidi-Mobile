@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../models/user_model.dart';
 import '../../services/auth_service.dart';
+import '../../services/doctor_service.dart';
 import '../../utils/app_colors.dart';
 
 import 'login_screen.dart';
@@ -11,10 +12,12 @@ import '../patient/patient_dashboard.dart';
 
 class AuthGuard extends StatefulWidget {
   final AuthService? authService;
+  final DoctorService? doctorService;
 
   const AuthGuard({
     super.key,
     this.authService,
+    this.doctorService,
   });
 
   @override
@@ -55,7 +58,7 @@ class _AuthGuardState extends State<AuthGuard> {
               onPressed: () async {
                 await _authService.logout();
               },
-              child: const Text('Return to Login'),
+              child: const Text('العودة لتسجيل الدخول'),
             ),
           ],
         ),
@@ -74,7 +77,7 @@ class _AuthGuardState extends State<AuthGuard> {
         }
 
         if (snapshot.hasError) {
-          return _errorScreen('Authentication error');
+          return _errorScreen('خطأ في المصادقة');
         }
 
         if (snapshot.data == null) {
@@ -86,6 +89,7 @@ class _AuthGuardState extends State<AuthGuard> {
         return _PatientSession(
           key: ValueKey(snapshot.data!.uid),
           authService: _authService,
+          doctorService: widget.doctorService,
         );
       },
     );
@@ -94,10 +98,12 @@ class _AuthGuardState extends State<AuthGuard> {
 
 class _PatientSession extends StatefulWidget {
   final AuthService authService;
+  final DoctorService? doctorService;
 
   const _PatientSession({
     super.key,
     required this.authService,
+    this.doctorService,
   });
 
   @override
@@ -138,13 +144,13 @@ class _PatientSessionState
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const Text(
-                    'Unable to access your account',
+                    'تعذر الوصول إلى حسابك',
                   ),
                   TextButton(
                     onPressed: () async {
                       await widget.authService.logout();
                     },
-                    child: const Text('Return to Login'),
+                    child: const Text('العودة لتسجيل الدخول'),
                   ),
                 ],
               ),
@@ -155,6 +161,7 @@ class _PatientSessionState
         return PatientDashboard(
           user: snapshot.data!,
           authService: widget.authService,
+          doctorService: widget.doctorService,
         );
       },
     );

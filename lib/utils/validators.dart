@@ -3,13 +3,13 @@
 class Validators {
   static String? email(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Please enter your email';
+      return 'يرجى إدخال بريدك الإلكتروني';
     }
 
     if (!RegExp(
       r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
     ).hasMatch(value.trim())) {
-      return 'Enter a valid email';
+      return 'أدخل بريداً إلكترونياً صحيحاً';
     }
 
     return null;
@@ -17,7 +17,7 @@ class Validators {
 
   static String? loginPassword(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Please enter your password';
+      return 'يرجى إدخال كلمة المرور';
     }
 
     return null;
@@ -25,11 +25,11 @@ class Validators {
 
   static String? registerPassword(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Please enter your password';
+      return 'يرجى إدخال كلمة المرور';
     }
 
     if (value.length < 8) {
-      return 'Password must be at least 8 characters';
+      return 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل';
     }
 
     return null;
@@ -37,7 +37,7 @@ class Validators {
 
   static String? name(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Please enter your name';
+      return 'يرجى إدخال اسمك';
     }
 
     return null;
@@ -45,12 +45,12 @@ class Validators {
 
   static String? phone(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Please enter your phone number';
+      return 'يرجى إدخال رقم هاتفك';
     }
 
     if (!RegExp(r'^\+?\d{8,15}$')
         .hasMatch(value.trim())) {
-      return 'Enter a valid phone number';
+      return 'أدخل رقم هاتف صحيح';
     }
 
     return null;
@@ -61,11 +61,11 @@ class Validators {
       String password,
       ) {
     if (value == null || value.isEmpty) {
-      return 'Please confirm your password';
+      return 'يرجى تأكيد كلمة المرور';
     }
 
     if (value != password) {
-      return 'Passwords do not match';
+      return 'كلمتا المرور غير متطابقتين';
     }
 
     return null;

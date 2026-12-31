@@ -61,25 +61,25 @@ class _LoginScreenState extends State<LoginScreen> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Login successful'),
+          content: Text('تم تسجيل الدخول بنجاح'),
           backgroundColor: AppColors.success,
         ),
       );
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
 
-      String message = 'Login failed. Please try again.';
+      String message = 'فشل تسجيل الدخول. حاول مرة أخرى.';
 
       if (e.code == 'invalid-credential' ||
           e.code == 'wrong-password' ||
           e.code == 'user-not-found') {
-        message = 'Invalid email or password';
+        message = 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
       } else if (e.code == 'too-many-requests') {
-        message = 'Too many attempts. Try again later.';
+        message = 'محاولات كثيرة جداً. حاول لاحقاً.';
       } else if (e.code == 'network-request-failed') {
-        message = 'Please check your internet connection';
+        message = 'يرجى التحقق من اتصال الإنترنت';
       } else if (e.code == 'user-disabled') {
-        message = 'Your account is disabled';
+        message = 'حسابك معطّل';
       }
 
       _showError(message);
@@ -87,11 +87,11 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
 
       if (e.toString().contains('Account is inactive')) {
-        _showError('Your account is inactive');
+        _showError('حسابك غير نشط');
       } else if (e.toString().contains('Access denied')) {
-        _showError('Access denied');
+        _showError('تم رفض الوصول');
       } else {
-        _showError('Login failed. Please try again.');
+        _showError('فشل تسجيل الدخول. حاول مرة أخرى.');
       }
     } finally {
       if (mounted) {
@@ -136,7 +136,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 24),
 
                   const Text(
-                    'Welcome Back!',
+                    'أهلاً بعودتك!',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 26,
@@ -148,7 +148,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 8),
 
                   const Text(
-                    'Sign in to your Mawidi account',
+                    'سجّل الدخول إلى حسابك في موعدي',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: AppColors.textSecondary,
@@ -160,7 +160,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   // Email Field
                   CustomTextField(
                     controller: _emailController,
-                    label: 'Email',
+                    label: 'البريد الإلكتروني',
                     icon: Icons.email_outlined,
                     keyboardType: TextInputType.emailAddress,
                     validator: Validators.email,
@@ -171,7 +171,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   // Password Field
                   CustomTextField(
                     controller: _passwordController,
-                    label: 'Password',
+                    label: 'كلمة المرور',
                     icon: Icons.lock_outline,
                     obscureText: _hidePassword,
                     validator: Validators.loginPassword,
@@ -206,7 +206,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         );
                       },
                       child: const Text(
-                        'Forgot Password?',
+                        'نسيت كلمة المرور؟',
                         style: TextStyle(
                           color: AppColors.primary,
                           fontWeight: FontWeight.bold,
@@ -219,7 +219,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   // Sign In Button
                   CustomButton(
-                    text: 'Sign In',
+                    text: 'تسجيل الدخول',
                     onPressed: _login,
                     isLoading: _isLoading,
                   ),
@@ -232,7 +232,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       const Text(
-                        "Don't have an account?",
+                        'ليس لديك حساب؟',
                         style: TextStyle(
                           color: AppColors.textSecondary,
                         ),
@@ -251,7 +251,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           );
                         },
                         child: const Text(
-                          'Sign Up',
+                          'إنشاء حساب',
                           style: TextStyle(
                             color: AppColors.primary,
                             fontWeight: FontWeight.bold,

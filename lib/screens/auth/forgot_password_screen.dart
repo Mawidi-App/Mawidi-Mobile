@@ -60,8 +60,8 @@ class _ForgotPasswordScreenState
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'If an account exists for this email, '
-                'a password reset link has been sent.',
+            'إذا كان هناك حساب مرتبط بهذا البريد، '
+                'فسيصلك رابط لإعادة تعيين كلمة المرور.',
           ),
           backgroundColor: AppColors.success,
         ),
@@ -71,19 +71,19 @@ class _ForgotPasswordScreenState
       if (!mounted) return;
 
       String message =
-          'Unable to send reset email. Please try again.';
+          'تعذر إرسال بريد إعادة التعيين. حاول مرة أخرى.';
 
       if (e.code == 'network-request-failed') {
-        message = 'Please check your internet connection';
+        message = 'يرجى التحقق من اتصال الإنترنت';
       } else if (e.code == 'too-many-requests') {
-        message = 'Too many attempts. Try again later.';
+        message = 'محاولات كثيرة جداً. حاول لاحقاً.';
       }
 
       _showError(message);
 
     } catch (e) {
       if (!mounted) return;
-      _showError('Something went wrong. Please try again.');
+      _showError('حدث خطأ ما. حاول مرة أخرى.');
 
     } finally {
       if (mounted) {
@@ -149,7 +149,7 @@ class _ForgotPasswordScreenState
                   const SizedBox(height: 24),
 
                   const Text(
-                    'Forgot Password?',
+                    'نسيت كلمة المرور؟',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 26,
@@ -161,9 +161,8 @@ class _ForgotPasswordScreenState
                   const SizedBox(height: 12),
 
                   const Text(
-                    'Enter your email address and '
-                        'we will send you a link to reset '
-                        'your password.',
+                    'أدخل بريدك الإلكتروني وسنرسل لك '
+                        'رابطاً لإعادة تعيين كلمة المرور.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 14,
@@ -176,7 +175,7 @@ class _ForgotPasswordScreenState
                   // Email Field
                   CustomTextField(
                     controller: _emailController,
-                    label: 'Email',
+                    label: 'البريد الإلكتروني',
                     icon: Icons.email_outlined,
                     keyboardType:
                     TextInputType.emailAddress,
@@ -187,7 +186,7 @@ class _ForgotPasswordScreenState
 
                   // Reset Password Button
                   CustomButton(
-                    text: 'Send Reset Link',
+                    text: 'إرسال رابط إعادة التعيين',
                     onPressed: _resetPassword,
                     isLoading: _isLoading,
                   ),
@@ -199,7 +198,7 @@ class _ForgotPasswordScreenState
                     onPressed:
                     _isLoading ? null : _backToLogin,
                     child: const Text(
-                      'Back to Sign In',
+                      'العودة لتسجيل الدخول',
                       style: TextStyle(
                         color: AppColors.primary,
                         fontWeight: FontWeight.bold,
