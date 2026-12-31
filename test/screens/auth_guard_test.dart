@@ -8,6 +8,7 @@ import 'package:mawidi_mobile/screens/auth/auth_guard.dart';
 import 'package:mawidi_mobile/screens/auth/login_screen.dart';
 import 'package:mawidi_mobile/screens/patient/patient_dashboard.dart';
 import 'package:mawidi_mobile/services/auth_service.dart';
+import 'package:mawidi_mobile/services/doctor_service.dart';
 
 void main() {
   group('AuthGuard Widget Tests', () {
@@ -28,7 +29,10 @@ void main() {
     Future<void> openApp(WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: AuthGuard(authService: service),
+          home: AuthGuard(
+            authService: service,
+            doctorService: DoctorService(firestore: firestore),
+          ),
         ),
       );
 
@@ -65,7 +69,7 @@ void main() {
         );
 
         expect(
-          find.text('Welcome, Test Patient!'),
+          find.text('أهلاً، Test Patient!'),
           findsOneWidget,
         );
 
@@ -96,7 +100,7 @@ void main() {
         expect(find.byType(PatientDashboard), findsNothing);
 
         expect(
-          find.text('Unable to access your account'),
+          find.text('تعذر الوصول إلى حسابك'),
           findsOneWidget,
         );
       },
@@ -125,7 +129,7 @@ void main() {
         expect(find.byType(PatientDashboard), findsNothing);
 
         expect(
-          find.text('Unable to access your account'),
+          find.text('تعذر الوصول إلى حسابك'),
           findsOneWidget,
         );
       },
@@ -149,7 +153,10 @@ void main() {
           findsOneWidget,
         );
 
-        await tester.tap(find.byTooltip('Logout'));
+        await tester.tap(find.text('حسابي'));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('تسجيل الخروج'));
         await tester.pumpAndSettle();
 
         expect(find.byType(LoginScreen), findsOneWidget);
@@ -179,7 +186,7 @@ void main() {
         expect(find.byType(PatientDashboard), findsNothing);
 
         expect(
-          find.text('Unable to access your account'),
+          find.text('تعذر الوصول إلى حسابك'),
           findsOneWidget,
         );
       },

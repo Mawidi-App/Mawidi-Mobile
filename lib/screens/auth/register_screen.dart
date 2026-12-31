@@ -58,7 +58,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Account created successfully'),
+          content: Text('تم إنشاء الحساب بنجاح'),
           backgroundColor: AppColors.success,
         ),
       );
@@ -70,7 +70,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Registration failed. Please try again.'),
+          content: Text('فشل إنشاء الحساب. حاول مرة أخرى.'),
           backgroundColor: AppColors.error,
         ),
       );
@@ -118,7 +118,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   const AppLogo(),
                   const SizedBox(height: 16),
                   const Text(
-                    'Mawidi',
+                    'موعدي',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 32,
@@ -128,7 +128,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   const SizedBox(height: 8),
                   const Text(
-                    'Create your account',
+                    'أنشئ حسابك',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 22,
@@ -138,21 +138,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   const SizedBox(height: 8),
                   const Text(
-                    'Book your medical appointments easily',
+                    'احجز مواعيدك الطبية بسهولة',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: AppColors.textSecondary),
                   ),
                   const SizedBox(height: 32),
                   CustomTextField(
                     controller: _nameController,
-                    label: 'Full Name',
+                    label: 'الاسم الكامل',
                     icon: Icons.person_outline,
                     validator: Validators.name,
                   ),
                   const SizedBox(height: 16),
                   CustomTextField(
                     controller: _emailController,
-                    label: 'Email',
+                    label: 'البريد الإلكتروني',
                     icon: Icons.email_outlined,
                     keyboardType: TextInputType.emailAddress,
                     validator: Validators.email,
@@ -160,7 +160,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   const SizedBox(height: 16),
                   CustomTextField(
                     controller: _phoneController,
-                    label: 'Phone Number',
+                    label: 'رقم الهاتف',
                     icon: Icons.phone_outlined,
                     keyboardType: TextInputType.phone,
                     validator: Validators.phone,
@@ -168,7 +168,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   const SizedBox(height: 16),
                   CustomTextField(
                     controller: _passwordController,
-                    label: 'Password',
+                    label: 'كلمة المرور',
                     icon: Icons.lock_outline,
                     obscureText: _hidePassword,
                     validator: Validators.registerPassword,
@@ -184,7 +184,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   const SizedBox(height: 16),
                   CustomTextField(
                     controller: _confirmPasswordController,
-                    label: 'Confirm Password',
+                    label: 'تأكيد كلمة المرور',
                     icon: Icons.lock_outline,
                     obscureText: _hideConfirmPassword,
                     validator: (value) => Validators.confirmPassword(
@@ -202,7 +202,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   const SizedBox(height: 24),
                   CustomButton(
-                    text: 'Create Account',
+                    text: 'إنشاء الحساب',
                     onPressed: _register,
                     isLoading: _isLoading,
                   ),
@@ -212,13 +212,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       const Text(
-                        'Already have an account?',
+                        'لديك حساب بالفعل؟',
                         style: TextStyle(color: AppColors.textSecondary),
                       ),
                       TextButton(
                         onPressed: _isLoading ? null : _openLogin,
                         child: const Text(
-                          'Sign In',
+                          'تسجيل الدخول',
                           style: TextStyle(
                             color: AppColors.primary,
                             fontWeight: FontWeight.bold,

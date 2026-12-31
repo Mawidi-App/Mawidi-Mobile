@@ -57,17 +57,17 @@ void main() {
         await openScreen(tester);
 
         expect(
-          find.text('Forgot Password?'),
+          find.text('نسيت كلمة المرور؟'),
           findsOneWidget,
         );
 
         expect(
-          find.text('Send Reset Link'),
+          find.text('إرسال رابط إعادة التعيين'),
           findsOneWidget,
         );
 
         expect(
-          find.text('Back to Sign In'),
+          find.text('العودة لتسجيل الدخول'),
           findsOneWidget,
         );
       },
@@ -84,7 +84,7 @@ void main() {
         );
 
         await tester.tap(
-          find.text('Send Reset Link'),
+          find.text('إرسال رابط إعادة التعيين'),
         );
 
         await tester.pumpAndSettle();
@@ -104,7 +104,7 @@ void main() {
         );
 
         await tester.tap(
-          find.text('Send Reset Link'),
+          find.text('إرسال رابط إعادة التعيين'),
         );
 
         await tester.pumpAndSettle();
@@ -116,8 +116,8 @@ void main() {
 
         expect(
           find.text(
-            'If an account exists for this email, '
-                'a password reset link has been sent.',
+            'إذا كان هناك حساب مرتبط بهذا البريد، '
+                'فسيصلك رابط لإعادة تعيين كلمة المرور.',
           ),
           findsOneWidget,
         );
@@ -137,13 +137,13 @@ void main() {
         );
 
         await tester.tap(
-          find.text('Send Reset Link'),
+          find.text('إرسال رابط إعادة التعيين'),
         );
 
         await tester.pumpAndSettle();
 
         expect(
-          find.text('Please check your internet connection'),
+          find.text('يرجى التحقق من اتصال الإنترنت'),
           findsOneWidget,
         );
       },
@@ -155,7 +155,7 @@ void main() {
         await openScreen(tester);
 
         await tester.tap(
-          find.text('Back to Sign In'),
+          find.text('العودة لتسجيل الدخول'),
         );
 
         await tester.pumpAndSettle();

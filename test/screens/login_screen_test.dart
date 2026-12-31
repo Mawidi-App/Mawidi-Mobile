@@ -41,11 +41,11 @@ void main() {
           await openScreen(tester);
 
           expect(find.byType(AppLogo), findsOneWidget);
-          expect(find.text('Welcome Back!'), findsOneWidget);
-          expect(find.text('Email'), findsOneWidget);
-          expect(find.text('Password'), findsOneWidget);
-          expect(find.text('Sign In'), findsOneWidget);
-          expect(find.text('Sign Up'), findsOneWidget);
+          expect(find.text('أهلاً بعودتك!'), findsOneWidget);
+          expect(find.text('البريد الإلكتروني'), findsOneWidget);
+          expect(find.text('كلمة المرور'), findsOneWidget);
+          expect(find.text('تسجيل الدخول'), findsOneWidget);
+          expect(find.text('إنشاء حساب'), findsOneWidget);
           expect(find.byType(TextFormField), findsNWidgets(2));
         });
 
@@ -53,17 +53,17 @@ void main() {
             (tester) async {
           await openScreen(tester);
 
-          await tester.ensureVisible(find.text('Sign In'));
-          await tester.tap(find.text('Sign In'));
+          await tester.ensureVisible(find.text('تسجيل الدخول'));
+          await tester.tap(find.text('تسجيل الدخول'));
           await tester.pumpAndSettle();
 
           expect(
-            find.text('Please enter your email'),
+            find.text('يرجى إدخال بريدك الإلكتروني'),
             findsOneWidget,
           );
 
           expect(
-            find.text('Please enter your password'),
+            find.text('يرجى إدخال كلمة المرور'),
             findsOneWidget,
           );
         });
@@ -82,12 +82,12 @@ void main() {
             'Test123456',
           );
 
-          await tester.ensureVisible(find.text('Sign In'));
-          await tester.tap(find.text('Sign In'));
+          await tester.ensureVisible(find.text('تسجيل الدخول'));
+          await tester.tap(find.text('تسجيل الدخول'));
           await tester.pumpAndSettle();
 
           expect(
-            find.text('Enter a valid email'),
+            find.text('أدخل بريداً إلكترونياً صحيحاً'),
             findsOneWidget,
           );
         });
@@ -143,12 +143,12 @@ void main() {
             'Test123456',
           );
 
-          await tester.ensureVisible(find.text('Sign In'));
-          await tester.tap(find.text('Sign In'));
+          await tester.ensureVisible(find.text('تسجيل الدخول'));
+          await tester.tap(find.text('تسجيل الدخول'));
           await tester.pumpAndSettle();
 
           expect(
-            find.text('Login successful'),
+            find.text('تم تسجيل الدخول بنجاح'),
             findsOneWidget,
           );
 
@@ -159,8 +159,8 @@ void main() {
             (tester) async {
           await openScreen(tester);
 
-          await tester.ensureVisible(find.text('Sign Up'));
-          await tester.tap(find.text('Sign Up'));
+          await tester.ensureVisible(find.text('إنشاء حساب'));
+          await tester.tap(find.text('إنشاء حساب'));
           await tester.pumpAndSettle();
 
           expect(
@@ -169,7 +169,7 @@ void main() {
           );
 
           expect(
-            find.text('Create your account'),
+            find.text('أنشئ حسابك'),
             findsOneWidget,
           );
         });

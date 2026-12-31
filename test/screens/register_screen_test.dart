@@ -29,7 +29,7 @@ void main() {
 
           // Assert
           expect(find.byType(TextFormField), findsNWidgets(5));
-          expect(find.text('Create Account'), findsOneWidget);
+          expect(find.text('إنشاء الحساب'), findsOneWidget);
         });
 
     testWidgets('Should validate empty fields',
@@ -38,15 +38,15 @@ void main() {
           await setupScreen(tester);
 
           // Act
-          await tester.ensureVisible(find.text('Create Account'));
-          await tester.tap(find.text('Create Account'));
+          await tester.ensureVisible(find.text('إنشاء الحساب'));
+          await tester.tap(find.text('إنشاء الحساب'));
           await tester.pumpAndSettle();
 
           // Assert
-          expect(find.text('Please enter your name'), findsOneWidget);
-          expect(find.text('Please enter your email'), findsOneWidget);
-          expect(find.text('Please enter your phone number'), findsOneWidget);
-          expect(find.text('Please enter your password'), findsOneWidget);
+          expect(find.text('يرجى إدخال اسمك'), findsOneWidget);
+          expect(find.text('يرجى إدخال بريدك الإلكتروني'), findsOneWidget);
+          expect(find.text('يرجى إدخال رقم هاتفك'), findsOneWidget);
+          expect(find.text('يرجى إدخال كلمة المرور'), findsOneWidget);
         });
 
     testWidgets('Should reject invalid email',
@@ -60,12 +60,12 @@ void main() {
           await tester.ensureVisible(emailField);
           await tester.enterText(emailField, 'invalid-email');
 
-          await tester.ensureVisible(find.text('Create Account'));
-          await tester.tap(find.text('Create Account'));
+          await tester.ensureVisible(find.text('إنشاء الحساب'));
+          await tester.tap(find.text('إنشاء الحساب'));
           await tester.pumpAndSettle();
 
           // Assert
-          expect(find.text('Enter a valid email'), findsOneWidget);
+          expect(find.text('أدخل بريداً إلكترونياً صحيحاً'), findsOneWidget);
         });
 
     testWidgets('Should reject short password',
@@ -79,13 +79,13 @@ void main() {
           await tester.ensureVisible(passwordField);
           await tester.enterText(passwordField, '123');
 
-          await tester.ensureVisible(find.text('Create Account'));
-          await tester.tap(find.text('Create Account'));
+          await tester.ensureVisible(find.text('إنشاء الحساب'));
+          await tester.tap(find.text('إنشاء الحساب'));
           await tester.pumpAndSettle();
 
           // Assert
           expect(
-            find.text('Password must be at least 8 characters'),
+            find.text('يجب أن تتكون كلمة المرور من 8 أحرف على الأقل'),
             findsOneWidget,
           );
         });
@@ -105,12 +105,12 @@ void main() {
           await tester.ensureVisible(confirmField);
           await tester.enterText(confirmField, 'Different123');
 
-          await tester.ensureVisible(find.text('Create Account'));
-          await tester.tap(find.text('Create Account'));
+          await tester.ensureVisible(find.text('إنشاء الحساب'));
+          await tester.tap(find.text('إنشاء الحساب'));
           await tester.pumpAndSettle();
 
           // Assert
-          expect(find.text('Passwords do not match'), findsOneWidget);
+          expect(find.text('كلمتا المرور غير متطابقتين'), findsOneWidget);
         });
   });
 }
